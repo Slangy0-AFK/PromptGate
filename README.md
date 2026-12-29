@@ -1,8 +1,8 @@
-MathMesh Governor is a pre-run control gate for AI: it checks requests before tokens are spent or outbound calls are made, so unsafe, unauthorized, or wasteful work can be stopped before it runs.
+PromptGate is a pre-run control gate for AI: it checks requests before tokens are spent or outbound calls are made, so unsafe, unauthorized, or wasteful work can be stopped before it runs.
 
 ## Self-Hosted Application
 
-MathMesh Governor is a self-hosted Node.js API with PostgreSQL storage and a
+PromptGate is a self-hosted Node.js API with PostgreSQL storage and a
 Vite/React dashboard. Model-provider requests are made server-side using the
 configured provider credentials.
 
@@ -15,9 +15,9 @@ handlers remain server-side, and model credentials are read only from the
 server environment. See [OPERATIONS.md](OPERATIONS.md) for deployment and
 secret-handling requirements.
 
-## What MathMesh Governor Does
+## What PromptGate Does
 
-MathMesh Governor is a server-side governance service for AI agent requests. Its
+PromptGate is a server-side governance service for AI agent requests. Its
 central contribution is the admission-control design: the server-side gate is
 called from the functions that actually spend tokens or make outbound calls,
 not exposed as an optional check that a caller can skip. It verifies identity
@@ -34,7 +34,7 @@ deterministic rules; the overall quality path is not deterministic.
 
 Browser checks cover the interface; admission and model-provider calls are
 server-side. Usage limits are estimates rather than the provider's final bill.
-Governance decisions apply to requests routed through the MathMesh service. Test reports identify the cases and environment exercised.
+Governance decisions apply to requests routed through the PromptGate service. Test reports identify the cases and environment exercised.
 
 For benchmark instructions and evaluation records, see [LAB_EVALUATION.md](LAB_EVALUATION.md).
 For deployment and operator checks, see [OPERATIONS.md](OPERATIONS.md).
@@ -44,7 +44,7 @@ see [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md),
 
 ## Benefits and Problems It Addresses
 
-For requests sent through this app, MathMesh Governor can help teams:
+For requests sent through this app, PromptGate can help teams:
 
 - Enforce registration and permission checks before requests enter the action
   workflow.
@@ -265,7 +265,7 @@ server's prompt wrapper and output, and enforce both the 6,000-token request
 ceiling and the model's 40,000-token context window independently. Actual
 provider usage can exceed the reservation estimate.
 
-MathMesh invokes its configured model provider. Inference performed separately
+PromptGate invokes its configured model provider. Inference performed separately
 by the runner remains under the runner's own configuration. Configure an existing
 compatible HTTPS provider with `MODEL_PROVIDER=compatible`, `MODEL_ENDPOINT`,
 `MODEL_ID`, and `MODEL_API_KEY` if Zeta is exposed as a compatible chat-completions
@@ -445,14 +445,14 @@ Production deployment integrates the application controls with the following ope
 - Live-backend E2E coverage
 - Monitoring, alert routing, incident response, and operator training
 
-## Integration with the AI Reliability & Operations Framework
+## Integration with ProofGate Core
 
 **System role:** Request governance and admission.
 
 Provides identity, policy, lifecycle, permission, budget, and audit controls for requests entering specialist services.
 
-**Connection contract:** An authenticated HTTP adapter submits the coordinator's request context to MathMesh and returns its admission decision and audit reference.
+**Connection contract:** An authenticated HTTP adapter submits the coordinator's request context to PromptGate and returns its admission decision and audit reference.
 
-The central integration guide and module inventory are maintained in the [AI Reliability & Operations Framework](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
+The central integration guide and module inventory are maintained in the [ProofGate Core](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
 
-**Runtime handoff:** The host registers an authenticated HTTP adapter for the deployed MathMesh API. Admission decisions and audit references are returned to the coordinator before downstream work proceeds.
+**Runtime handoff:** The host registers an authenticated HTTP adapter for the deployed PromptGate API. Admission decisions and audit references are returned to the coordinator before downstream work proceeds.
